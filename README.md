@@ -11,6 +11,32 @@ retain control of motion prediction, state updates and track management.
 The class never creates, deletes or modifies tracks. With no tracks, all
 returns are unassigned.
 
+## Two tracks crossing
+
+![Two clusters cross. A circled return briefly changes from teal to orange before returning to teal.](examples/crossing.gif)
+
+[Download the 1080p MP4](https://raw.githubusercontent.com/BaiLiping/Clustering_Association/main/examples/crossing.mp4) · [Animation source](examples/animate_crossing.py)
+
+The ring follows a reflector on Track A. At scan 91, the solver gives its
+return a **50.6%** probability of belonging to Track B, **49.3%** to A and
+**0.1%** to clutter. The return briefly takes B's color. All eight gray
+crosses remain unassigned throughout the crossing.
+
+This toy example uses two constant-velocity predictions, ten fixed reflectors
+per object and eight stationary clutter points. Each scan shuffles all 28
+positions before calling `associate`. The colors show the resulting assignments.
+The ellipses show the predicted two-standard-deviation extents. The animation
+slows down near the crossing and pauses at closest approach.
+
+To render it locally, install [FFmpeg](https://ffmpeg.org/) with H.264 support
+and run these commands from the repository root.
+
+```bash
+python -m pip install -e ".[demo]"
+python examples/animate_crossing.py
+python examples/animate_crossing.py --output examples/crossing.mp4
+```
+
 ## Quick start
 
 Install with Python 3.10 or newer from the repository root.
